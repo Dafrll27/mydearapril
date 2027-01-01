@@ -125,16 +125,37 @@ body{
   animation:fadeUp 1.2s ease;
 }
 
-/* PROFILE */
-.profile-pic{
-  width:110px;
-  height:110px;
-  border-radius:50%;
-  border:4px solid var(--accent);
-  margin-bottom:20px;
+/* ABOUT PHOTO */
+.about-photo{
+  display:block;
+  width:min(220px,65%);
+  aspect-ratio:4 / 5;
+  height:auto;
   object-fit:cover;
-  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+  border-radius:22px;
+  border:4px solid rgba(255,154,203,.55);
+  margin:0 auto 26px;
+  box-shadow:0 10px 26px rgba(0,0,0,.13);
 }
+
+/* ABOUT INTRO */
+.about-card h2{
+  font-size:1.75rem;
+  margin-bottom:22px;
+  background:linear-gradient(90deg,#ff7bbf,#b89cff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.about-text{
+  font-size:1.05rem;
+  color:#5a3a5f;
+  margin-bottom:20px;
+  text-align:justify;
+  text-justify:inter-word;
+  line-height:1.9;
+}
+.about-text p{margin:0 0 18px;}
+body.dark .about-text{color:#e4d7eb;}
 
 /* TITLE */
 .about-card h2{
@@ -236,10 +257,9 @@ body.dark .footer{
 /* RESPONSIVE */
 @media(max-width:600px){
   .header h1{font-size:2.1rem;}
-  .about-card{padding:35px 22px;}
+  .about-card{padding:30px 22px;}
+  .about-card h2{font-size:1.5rem;}
   .about-text{font-size:1rem;}
-  .nav-links{flex-direction:column; gap:10px; width:100%;}
-  .nav-links a{display:block;}
 }
 
 /* MOBILE NAVBAR — match the clean horizontal layout on Home */
@@ -297,24 +317,27 @@ body.dark .footer{
 <button id="darkToggle" class="dark-toggle">🌙</button>
 
 <header class="header">
-  <h1>About Me 🌸</h1>
-  <p>A soft space for thoughts, growth, and gentle stories</p>
+  <h1>Hii... dear 🌸</h1>
+  <p>Makasih yaa udah berkunjung ke blog aku</p>
 </header>
 
 <div class="container">
   <div class="about-card">
 
-    <!-- optional photo -->
-    <!-- <img src="profile.jpg" class="profile-pic" alt="Profile"> -->
+    <img src="dinda-about.jpg" class="about-photo" alt="Foto Dinda">
 
-    <h2>Welcome to My Blog</h2>
+    <h2>Aku Dindaa....</h2>
 
-    <p class="about-text">
-      Hi, I’m Dinda – a quiet observer, a thinker, and a lifelong learner. Through this blog, I’m learning to write better in English while expressing the things that matter to me. I believe in gentle growth, honest stories, and writing that feels like a letter to a friend. Thank you for being here.
-    </p>
+    <div class="about-text">
+      <p>Akhir tahun 2026, Alhamdulillah.. aku baru saja menyelesaikan pendidikan di jurusan Bisnis IPB University. Jadi sebenernya aku tidak memiliki background di bidang penulisan, ini hanya hobi ajaa.</p>
 
-    <div class="quote">
-      “The best way to predict the future is to create it.” – Abraham Lincoln
+      <p>Kecintaanku pada menulis itu sudah lama berlangsung, aku terbiasa menulis jurnal dari sejak kecil. Aku memiliki beberapa jurnal fisik.</p>
+
+      <p>Aku menulis bukan karena tidak punya tempat cerita. Aku punya banyak orang-orang yang sayang sama aku, keluarga dan teman-teman. Mereka selalu ada di setiap momen bahagia maupun sedih. Tanpa mereka, sangat mustahil aku bisa berada di titik ini. Namun, aku mau mengabadikannya lewat tulisan.</p>
+
+      <p>Aku pernah baca, seseorang bisa saja hanya memiliki batas usia tertentu tetapi tulisannya hidup selamanya.</p>
+
+      <p>Dalam tulisanku ini, aku ingin banyak belajar.</p>
     </div>
 
     <div class="time-date" id="time-date"></div>
