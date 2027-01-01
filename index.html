@@ -103,14 +103,10 @@ body{
 }
 
 .navbar.show-brand .navbar-brand{
-
-  opacity:1;
-
-  visibility:visible;
-
-  width:auto;
-
-  transform:translateY(0);
+  opacity:0;
+  visibility:hidden;
+  width:0;
+  transform:translateY(-10px);
 }
 
 .nav-links{list-style:none;display:flex;gap:18px;}
@@ -418,6 +414,11 @@ margin-bottom:40px;
 @keyframes fadeUp{from{opacity:0;transform:translateY(25px);}to{opacity:1;transform:translateY(0);}}
 
 @media(max-width:600px){
+  .navbar{padding:8px 12px !important;}
+  .nav-container{flex-direction:row !important;justify-content:center !important;gap:0 !important;}
+  .nav-links{flex-wrap:nowrap !important;justify-content:center !important;gap:3px !important;}
+  .nav-links a{font-size:0.82rem !important;padding:5px 6px !important;white-space:nowrap;}
+
 .main-logo{
   width:260px;
 }
@@ -1465,35 +1466,6 @@ body.dark .stars{
 
   <div class="info-grid">
 
- <div class="clock">
-
-  <div class="analog-clock">
-
-    <div class="hand hour" id="hour-hand"></div>
-    <div class="hand minute" id="minute-hand"></div>
-    <div class="hand second" id="second-hand"></div>
-
-    <div class="center-dot"></div>
-
-  <div class="number n1">1</div>
-<div class="number n2">2</div>
-<div class="number n3">3</div>
-<div class="number n4">4</div>
-<div class="number n5">5</div>
-<div class="number n6">6</div>
-<div class="number n7">7</div>
-<div class="number n8">8</div>
-<div class="number n9">9</div>
-<div class="number n10">10</div>
-<div class="number n11">11</div>
-<div class="number n12">12</div>
-
-  </div>
-    <div class="clock-date" id="date"></div>
-  <span>WIB (Jakarta Time)</span>
-
-</div>
-
     <div class="calendar">
       <div class="calendar-header">
         <button id="prev-month">‹</button>
@@ -1519,45 +1491,6 @@ body.dark .stars{
 
 <script>
 /* CLOCK */
-function updateClock(){
-
-  const now = new Date();
-
-  const jakartaTime = new Date(
-    now.toLocaleString("en-US",{timeZone:"Asia/Jakarta"})
-  );
-
-  const hours = jakartaTime.getHours();
-  const minutes = jakartaTime.getMinutes();
-  const seconds = jakartaTime.getSeconds();
-
-  const hourDeg = (hours % 12) * 30 + minutes * 0.5;
-  const minuteDeg = minutes * 6;
-  const secondDeg = seconds * 6;
-
-  document.getElementById("hour-hand").style.transform =
-    `translateX(-50%) rotate(${hourDeg}deg)`;
-
-  document.getElementById("minute-hand").style.transform =
-    `translateX(-50%) rotate(${minuteDeg}deg)`;
-
-  document.getElementById("second-hand").style.transform =
-    `translateX(-50%) rotate(${secondDeg}deg)`;
-
-  let d = jakartaTime.getDate();
-  let mo = jakartaTime.getMonth()+1;
-  let y = jakartaTime.getFullYear();
-
-  d=d<10?'0'+d:d;
-  mo=mo<10?'0'+mo:mo;
-
-  document.getElementById("date").textContent =
-    `${d}/${mo}/${y}`;
-}
-
-setInterval(updateClock,1000);
-updateClock();
-
 /* CALENDAR */
 const monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];
 let currentMonth=new Date().getMonth();
