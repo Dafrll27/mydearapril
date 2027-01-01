@@ -1453,7 +1453,19 @@ body.dark .calendar-info{background:rgba(56,43,75,.95);color:#f5e9ff;border-colo
   .calendar-days .empty-day{min-height:36px!important;margin:0!important;padding:0!important;}
   .calendar-info{margin-top:14px!important;padding:14px!important;}
 }
-</style>
+
+/* DESKTOP CALENDAR CLICK FIX — mobile styles remain untouched */
+@media (min-width:601px){
+  .calendar{isolation:isolate;}
+  .calendar::before{pointer-events:none!important;z-index:0!important;}
+  .calendar>*{position:relative;z-index:1;}
+  .calendar .calendar-header{z-index:10!important;}
+  .calendar .calendar-header button{position:relative!important;z-index:20!important;pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation;}
+  .calendar .calendar-days{position:relative;z-index:2;}
+  .calendar .calendar-days button.calendar-day{position:relative;z-index:3;pointer-events:auto!important;cursor:pointer!important;}
+  .calendar .calendar-info{position:relative;z-index:2;}
+  body.dark .calendar .calendar-days button.calendar-day.current-day{outline:2px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 4px rgba(216,183,255,.48),0 0 18px rgba(216,183,255,.65)!important;}
+}</style>
 </head>
 
 <body>
