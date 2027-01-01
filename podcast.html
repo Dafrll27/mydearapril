@@ -289,6 +289,39 @@ body.dark .footer{
   .nav-links{flex-direction:column; gap:10px; width:100%;}
   .nav-links a{display:block;}
 }
+
+/* MOBILE NAVBAR — match the clean horizontal layout on Home */
+@media (max-width:600px){
+  .navbar{padding:8px 6px!important;}
+  .nav-container{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    justify-content:center!important;
+    align-items:center!important;
+    gap:0!important;
+  }
+  .nav-container>.logo{display:none!important;}
+  .nav-links{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    justify-content:center!important;
+    align-items:center!important;
+    gap:3px!important;
+    width:auto!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  .nav-links li{flex:0 0 auto!important;}
+  .nav-links a{
+    display:block!important;
+    white-space:nowrap!important;
+    font-size:.8rem!important;
+    padding:5px 6px!important;
+  }
+}
 </style>
 </head>
 
