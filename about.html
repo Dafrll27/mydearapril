@@ -117,10 +117,11 @@ body{
 
 /* CARD */
 .about-card{
-  background:var(--card);
-  border-radius:26px;
-  padding:45px 35px;
-  box-shadow:0 18px 45px rgba(0,0,0,0.08);
+  background:transparent;
+  border:0;
+  border-radius:0;
+  padding:18px 0;
+  box-shadow:none;
   text-align:center;
   animation:fadeUp 1.2s ease;
 }
@@ -236,10 +237,7 @@ body.dark .nav-links a:hover{
   background: rgba(184,164,255,0.18);
 }
 
-body.dark .about-card{
-  background: rgba(22,24,45,0.95);
-  box-shadow:0 18px 45px rgba(0,0,0,0.45);
-}
+body.dark .about-card{background:transparent;box-shadow:none;}
 
 body.dark .about-text,
 body.dark .quote,
@@ -318,26 +316,26 @@ body.dark .footer{
 
 <header class="header">
   <h1>Hii... dear 🌸</h1>
-  <p>Makasih yaa udah berkunjung ke blog aku</p>
+  <p>Thank you for stopping by my blog.</p>
 </header>
 
 <div class="container">
   <div class="about-card">
 
-    <img src="dinda-about.jpg" class="about-photo" alt="Foto Dinda">
+    <img src="dinda-about.jpg" class="about-photo" alt="A photo of Dinda">
 
-    <h2>Aku Dindaa....</h2>
+    <h2>I’m Dinda....</h2>
 
     <div class="about-text">
-      <p>Akhir tahun 2026, Alhamdulillah.. aku baru saja menyelesaikan pendidikan di jurusan Bisnis IPB University. Jadi sebenernya aku tidak memiliki background di bidang penulisan, ini hanya hobi ajaa.</p>
+      <p>At the end of 2026, Alhamdulillah, I had just completed my studies in the Business major at IPB University. I do not have a background in writing; it is simply a hobby of mine.</p>
 
-      <p>Kecintaanku pada menulis itu sudah lama berlangsung, aku terbiasa menulis jurnal dari sejak kecil. Aku memiliki beberapa jurnal fisik.</p>
+      <p>My love for writing goes back a long way. I have kept journals since I was little, and I still have several physical journals.</p>
 
-      <p>Aku menulis bukan karena tidak punya tempat cerita. Aku punya banyak orang-orang yang sayang sama aku, keluarga dan teman-teman. Mereka selalu ada di setiap momen bahagia maupun sedih. Tanpa mereka, sangat mustahil aku bisa berada di titik ini. Namun, aku mau mengabadikannya lewat tulisan.</p>
+      <p>I do not write because I have no one to talk to. I am surrounded by many people who love and care about me, including my family and friends. They have always been there for me through both happy and difficult moments. Without them, it would have been almost impossible for me to get to where I am today. I simply want to preserve those moments through writing.</p>
 
-      <p>Aku pernah baca, seseorang bisa saja hanya memiliki batas usia tertentu tetapi tulisannya hidup selamanya.</p>
+      <p>I once read that a person may have a limited number of years to live, but their words can live forever.</p>
 
-      <p>Dalam tulisanku ini, aku ingin banyak belajar.</p>
+      <p>Through my writing, I want to keep learning and growing.</p>
     </div>
 
     <div class="time-date" id="time-date"></div>
@@ -356,21 +354,17 @@ function updateTime() {
   const jakartaTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
 
   let h = jakartaTime.getHours();
-  let m = jakartaTime.getMinutes();
-  let s = jakartaTime.getSeconds();
   let d = jakartaTime.getDate();
   let mo = jakartaTime.getMonth()+1;
   let y = jakartaTime.getFullYear();
 
   h=h<10?'0'+h:h;
-  m=m<10?'0'+m:m;
-  s=s<10?'0'+s:s;
   d=d<10?'0'+d:d;
   mo=mo<10?'0'+mo:mo;
 
-  document.getElementById("time-date").innerHTML = `🕰️ ${h}:${m}:${s} WIB | 📅 ${d}/${mo}/${y}`;
+  document.getElementById("time-date").textContent = `${h} WIB | ${d}/${mo}/${y}`;
 }
-setInterval(updateTime,1000);
+setInterval(updateTime,60000);
 updateTime();
 
 /* DARK MODE */
