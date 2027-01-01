@@ -1479,10 +1479,10 @@ body.dark .calendar-info{background:rgba(56,43,75,.95);color:#f5e9ff;border-colo
   }
   .info-grid > .calendar{
     display:block!important;
-    flex:0 0 520px!important;
-    width:520px!important;
-    max-width:520px!important;
-    min-width:520px!important;
+    flex:0 1 min(760px, calc(100vw - 80px))!important;
+    width:min(760px, calc(100vw - 80px))!important;
+    max-width:min(760px, calc(100vw - 80px))!important;
+    min-width:0!important;
     margin:28px auto 40px!important;
     padding:24px!important;
     box-sizing:border-box!important;
@@ -1624,7 +1624,28 @@ body.dark .calendar-info{background:rgba(56,43,75,.95);color:#f5e9ff;border-colo
     outline:2px solid #d8b7ff!important;
     box-shadow:0 0 0 4px rgba(216,183,255,.5),0 0 18px rgba(216,183,255,.65)!important;
   }
-}</style>
+}
+/* Saturday publication note — shared by desktop and mobile */
+.calendar-note{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin:10px 0 0;
+  padding:12px 15px;
+  border-radius:13px;
+  text-align:center;
+  font-size:.9rem;
+  line-height:1.5;
+  color:#704b79;
+  background:rgba(239,220,250,.72);
+  border:1px solid rgba(184,139,210,.3);
+}
+body.dark .calendar-note{
+  color:#f0dcff;
+  background:rgba(81,65,111,.55);
+  border-color:rgba(216,183,255,.3);
+}
+</style>
 </head>
 
 <body>
@@ -1702,6 +1723,7 @@ body.dark .calendar-info{background:rgba(56,43,75,.95);color:#f5e9ff;border-colo
 
       <div class="calendar-days" id="calendar-days"></div>
       <div id="calendar-info" class="calendar-info" aria-live="polite" hidden></div>
+      <div id="calendar-note" class="calendar-note">Every Saturday, Dear April publishes a new piece.</div>
     </div>
 
   </div>
