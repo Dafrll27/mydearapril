@@ -310,19 +310,19 @@ body.dark .footer{
     <h2>I’m Dinda....</h2>
 
     <div class="about-text">
-      <p>At the end of 2026, Alhamdulillah, I had just graduated with a degree in Business from IPB University. I do not have a background in writing; it is simply something I enjoy doing.</p>
+      <p>At the end of 2026, Alhamdulillah, I had just graduated with a degree in Business from IPB University. I don’t have a background in writing; it’s simply something I enjoy doing.</p>
 
-      <p>I have loved writing for as long as I can remember. I started keeping journals when I was little, and I still have several of them.</p>
+      <p>I’ve loved writing for as long as I can remember. I started keeping journals when I was little, and I still have several of them.</p>
 
-      <p>I do not write because I have no one to talk to. I am lucky to have so many people who love and care about me—my family and friends. They have always been there for me through both the happy moments and the difficult ones. Without them, I do not think I could have made it to where I am today. I just want to capture and preserve those moments through writing.</p>
+      <p>I don’t write because I have no one to talk to. I’m lucky to have so many people who love and care about me—my family and friends. They’ve always been there for me through both the happy moments and the difficult ones. Without them, I don’t think I could have made it to where I am today. I just want to capture and preserve those moments through writing.</p>
 
       <p>I once read that we may only have a limited time on this earth, but our words can live on forever.</p>
 
       <p>I want to keep learning through my writing.</p>
     </div>
 
-    <div class="today-label">Today</div>
-    <div class="time-date" id="time-date"></div>
+    <div class="today-label">Written on</div>
+    <div class="time-date">January 1, 2027</div>
 
   </div>
 
@@ -333,26 +333,6 @@ body.dark .footer{
 
 <script>
 /* TIME */
-function updateTime() {
-  const now = new Date();
-  const jakartaTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
-
-  let h = jakartaTime.getHours();
-  let m = jakartaTime.getMinutes();
-  let d = jakartaTime.getDate();
-  let mo = jakartaTime.getMonth()+1;
-  let y = jakartaTime.getFullYear();
-
-  h=h<10?'0'+h:h;
-  m=m<10?'0'+m:m;
-  d=d<10?'0'+d:d;
-  mo=mo<10?'0'+mo:mo;
-
-  document.getElementById("time-date").textContent = `${h}:${m} WIB | ${d}/${mo}/${y}`;
-}
-setInterval(updateTime,60000);
-updateTime();
-
 /* DARK MODE */
 const toggle = document.getElementById('darkToggle');
 
