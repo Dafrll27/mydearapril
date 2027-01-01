@@ -1645,6 +1645,42 @@ body.dark .calendar-note{
   background:rgba(81,65,111,.55);
   border-color:rgba(216,183,255,.3);
 }
+
+/* Dear April's weekly Saturday highlight */
+.calendar-days .calendar-day.dear-april-day{
+  background:linear-gradient(135deg,#ffd1e8 0%,#e6caff 100%)!important;
+  color:#783c78!important;
+  border:1px solid #d69bd8!important;
+  border-radius:12px!important;
+  font-weight:800!important;
+  box-shadow:0 3px 9px rgba(176,111,183,.2);
+  position:relative;
+}
+.calendar-days .calendar-day.dear-april-day::after{
+  content:"✦";
+  position:absolute;
+  top:2px;
+  right:5px;
+  font-size:9px;
+  line-height:1;
+  color:#a44f9d;
+}
+.calendar-days .calendar-day.dear-april-day:hover{
+  filter:saturate(1.12);
+  box-shadow:0 4px 13px rgba(176,111,183,.32);
+}
+body.dark .calendar-days .calendar-day.dear-april-day{
+  background:linear-gradient(135deg,#754b79 0%,#5a4d83 100%)!important;
+  color:#ffe7fb!important;
+  border:1px solid #d6a4e8!important;
+  box-shadow:0 0 0 1px rgba(214,164,232,.12),0 3px 10px rgba(0,0,0,.25);
+}
+body.dark .calendar-days .calendar-day.dear-april-day::after{color:#ffe0ff}
+.calendar-days .calendar-day.dear-april-day.current-day{
+  background:linear-gradient(135deg,#b65d9c,#8063bd)!important;
+  color:#fff!important;
+  border:2px solid #fff!important;
+}
 </style>
 </head>
 
@@ -1743,7 +1779,7 @@ const monthYear=document.getElementById("month-year"),calendarDays=document.getE
 const holidayNotes={"2027-01-01":"New Year's Day (Gregorian calendar)","2027-01-05":"Isra and Mi'raj of Prophet Muhammad (1448 AH)","2027-02-06":"Chinese New Year (2578 Kongzili)","2027-03-08":"Nyepi, the Balinese Day of Silence (Saka New Year 1949)","2027-03-10":"Eid al-Fitr (1448 AH) — Day 1","2027-03-11":"Eid al-Fitr (1448 AH) — Day 2","2027-03-26":"Good Friday","2027-03-28":"Easter Sunday","2027-05-01":"International Labour Day","2027-05-06":"Ascension of Jesus Christ","2027-05-17":"Eid al-Adha (1448 AH)","2027-05-20":"Vesak Day (2571 BE)","2027-06-01":"Pancasila Day","2027-06-06":"Islamic New Year (1 Muharram 1449 AH)","2027-08-15":"The Prophet Muhammad's Birthday (Mawlid, 1449 AH)","2027-08-17":"Indonesian Independence Day","2027-12-25":"Christmas Day","2027-12-26":"Isra and Mi'raj of Prophet Muhammad (1449 AH)"};
 function dateKey(y,m,d){return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");}
 function showCalendarInfo(d){const date=new Date(currentYear,currentMonth,d),key=dateKey(currentYear,currentMonth,d),holiday=holidayNotes[key],weekend=date.getDay()===0||date.getDay()===6;if(holiday||weekend){calendarInfo.innerHTML="<strong>"+date.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})+"</strong><p>"+(holiday||("Weekend — "+date.toLocaleDateString("en-US",{weekday:"long"})+"."))+"</p>";calendarInfo.hidden=false;}else{calendarInfo.hidden=true;calendarInfo.innerHTML="";}}
-function updateCalendar(){const days=new Date(currentYear,currentMonth+1,0).getDate(),first=new Date(currentYear,currentMonth,1).getDay();monthYear.textContent=monthNames[currentMonth]+" "+currentYear;let html="";for(let i=0;i<first;i++)html+='<div class="empty-day" aria-hidden="true"></div>';for(let d=1;d<=days;d++){const date=new Date(currentYear,currentMonth,d),key=dateKey(currentYear,currentMonth,d),now=new Date(),today=date.getFullYear()===now.getFullYear()&&date.getMonth()===now.getMonth()&&date.getDate()===now.getDate(),weekend=date.getDay()===0||date.getDay()===6,holiday=Object.prototype.hasOwnProperty.call(holidayNotes,key),classes=["calendar-day"];if(today)classes.push("current-day");if(weekend)classes.push("weekend-day");if(holiday)classes.push("holiday-day");html+='<button type="button" class="'+classes.join(" ")+'" data-day="'+d+'">'+d+'</button>';}calendarDays.innerHTML=html;calendarInfo.hidden=true;calendarInfo.innerHTML="";}
+function updateCalendar(){const days=new Date(currentYear,currentMonth+1,0).getDate(),first=new Date(currentYear,currentMonth,1).getDay();monthYear.textContent=monthNames[currentMonth]+" "+currentYear;let html="";for(let i=0;i<first;i++)html+='<div class="empty-day" aria-hidden="true"></div>';for(let d=1;d<=days;d++){const date=new Date(currentYear,currentMonth,d),key=dateKey(currentYear,currentMonth,d),now=new Date(),today=date.getFullYear()===now.getFullYear()&&date.getMonth()===now.getMonth()&&date.getDate()===now.getDate(),weekend=date.getDay()===0||date.getDay()===6,holiday=Object.prototype.hasOwnProperty.call(holidayNotes,key),classes=["calendar-day"];if(today)classes.push("current-day");if(weekend)classes.push("weekend-day");if(holiday)classes.push("holiday-day");if(date.getDay()===6)classes.push("dear-april-day");html+='<button type="button" class="'+classes.join(" ")+'" data-day="'+d+'">'+d+'</button>';}calendarDays.innerHTML=html;calendarInfo.hidden=true;calendarInfo.innerHTML="";}
 document.getElementById("prev-month").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();currentMonth--;if(currentMonth<0){currentMonth=11;currentYear--;}updateCalendar();});
 document.getElementById("next-month").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();currentMonth++;if(currentMonth>11){currentMonth=0;currentYear++;}updateCalendar();});
 calendarDays.addEventListener("click",e=>{const button=e.target.closest("button[data-day]");if(button)showCalendarInfo(Number(button.dataset.day));});
