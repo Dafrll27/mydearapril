@@ -119,7 +119,7 @@ body{
 .container{
   max-width:900px;
   margin:auto;
-  padding:30px 20px 80px;
+  padding:8px 20px 80px;
 }
 
 /* CARD */
@@ -136,7 +136,7 @@ body{
   text-align:center;
   font-size:1.9rem;
   color:#b060c2;
-  margin-bottom:14px;
+  margin-bottom:4px;
 }
 
 /* QUOTE */
@@ -144,7 +144,7 @@ body{
   text-align:center;
   font-style:italic;
   color:#b26bb5;
-  margin-bottom:22px;
+  margin-bottom:5px;
 }
 
 /* TIME */
@@ -152,7 +152,7 @@ body{
   text-align:center;
   font-size:0.95rem;
   color:#a07ca6;
-  margin-bottom:30px;
+  margin-bottom:12px;
 }
 
 /* YEAR GROUPS */
@@ -329,15 +329,11 @@ body.dark .footer{
 
 <button id="darkToggle" class="dark-toggle">🌙</button>
 
-<header class="header">
-  <h1>Dear April Collection</h1>
-</header>
-
 <div class="container">
   <div class="blog-card">
 
     <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
-    <div class="top-quote">“Words are a reflection of our soul ”</div>
+    <div class="top-quote">“Words are a reflection of our soul”</div>
     <div class="time-date" id="time-date"></div>
 
     <div class="blog-list">
@@ -412,7 +408,7 @@ function updateTime() {
   d=d<10?'0'+d:d;
   mo=mo<10?'0'+mo:mo;
 
-  document.getElementById("time-date").innerHTML = `🕰️ ${h}:${m}:${s} WIB | 📅 ${d}/${mo}/${y}`;
+  document.getElementById("time-date").innerHTML = `${h}:${m}:${s} WIB | ${d}/${mo}/${y}`;
 }
 setInterval(updateTime,1000);
 updateTime();
