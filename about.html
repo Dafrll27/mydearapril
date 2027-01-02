@@ -92,7 +92,6 @@ body{
 .header{
   text-align:center;
   padding:60px 20px 40px;
-  animation:fadeUp 1s ease;
 }
 
 .header h1{
@@ -123,26 +122,34 @@ body{
   padding:18px 0;
   box-shadow:none;
   text-align:center;
-  animation:fadeUp 1.2s ease;
 }
-
-/* ABOUT PHOTO */
+.about-intro-layout{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  gap:34px;
+  text-align:left;
+}
 .about-photo{
   display:block;
-  width:min(220px,65%);
+  flex:0 0 220px;
+  width:220px;
+  max-width:32%;
   aspect-ratio:4 / 5;
   height:auto;
   object-fit:cover;
   border-radius:22px;
   border:4px solid rgba(255,154,203,.55);
-  margin:0 auto 26px;
+  margin:8px 0 0;
   box-shadow:0 10px 26px rgba(0,0,0,.13);
 }
-
-/* ABOUT INTRO */
+.about-intro-content{
+  flex:1;
+  min-width:0;
+}
 .about-card h2{
   font-size:1.75rem;
-  margin-bottom:22px;
+  margin:0 0 22px;
   background:linear-gradient(90deg,#ff7bbf,#b89cff);
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -157,19 +164,11 @@ body{
 }
 .about-text p{margin:0 0 18px;}
 body.dark .about-text{color:#e4d7eb;}
-
-.today-label{
-  margin-top:26px;
-  font-size:.88rem;
-  font-weight:600;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:#a07ca6;
-}
 .time-date{
   font-size:.95rem;
   color:#a07ca6;
-  margin-top:5px;
+  margin-top:24px;
+  text-align:center;
 }
 
 /* FOOTER */
@@ -229,16 +228,20 @@ body.dark .footer{
   color:#cfd2ff;
 }
 
-/* ANIMATION */
-@keyframes fadeUp{
-  from{opacity:0; transform:translateY(25px);}
-  to{opacity:1; transform:translateY(0);}
-}
-
 /* RESPONSIVE */
-@media(max-width:600px){
+@media(max-width:768px){
   .header h1{font-size:2.1rem;}
-  .about-card{padding:30px 22px;}
+  .about-card{padding:18px 0;}
+  .about-intro-layout{
+    display:block;
+    text-align:center;
+  }
+  .about-photo{
+    width:min(220px,65%);
+    max-width:100%;
+    margin:0 auto 26px;
+  }
+  .about-intro-content{text-align:center;}
   .about-card h2{font-size:1.5rem;}
   .about-text{font-size:1rem;}
 }
@@ -298,18 +301,20 @@ body.dark .footer{
 <button id="darkToggle" class="dark-toggle">🌙</button>
 
 <header class="header">
-  <h1>Hi there! 🌸</h1>
-  <p>Thank you for stopping by my blog.</p>
+  <h1>Hi dear...</h1>
+  <p>Thank you for stopping by my blog</p>
 </header>
 
 <div class="container">
   <div class="about-card">
 
-    <img src="dinda-about.jpg" class="about-photo" alt="A photo of Dinda">
+    <div class="about-intro-layout">
+      <img src="dinda-about.jpg" class="about-photo" alt="A photo of Dinda">
 
-    <h2>I’m Dinda....</h2>
+      <div class="about-intro-content">
+        <h2>I’m Dinda....</h2>
 
-    <div class="about-text">
+        <div class="about-text">
       <p>At the end of 2026, Alhamdulillah, I had just graduated with a degree in Business from IPB University. I don’t have a background in writing; it’s simply something I enjoy doing.</p>
 
       <p>I’ve loved writing for as long as I can remember. I started keeping journals when I was little, and I still have several of them.</p>
@@ -319,9 +324,10 @@ body.dark .footer{
       <p>I once read that we may only have a limited time on this earth, but our words can live on forever.</p>
 
       <p>I want to keep learning through my writing.</p>
+        </div>
+      </div>
     </div>
 
-    <div class="today-label">Written on</div>
     <div class="time-date">January 1, 2027</div>
 
   </div>
