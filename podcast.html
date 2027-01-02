@@ -124,10 +124,11 @@ body{
 
 /* CARD */
 .blog-card{
-  background:var(--card);
-  border-radius:22px;
-  padding:35px 28px;
-  box-shadow:0 15px 40px rgba(0,0,0,0.08);
+  background:transparent;
+  border:0;
+  border-radius:0;
+  padding:8px 0 35px;
+  box-shadow:none;
   animation:fadeUp 1.2s ease;
 }
 
@@ -155,6 +156,18 @@ body{
   margin-bottom:12px;
 }
 
+/* PODCAST YEAR GROUPS */
+.year-section{margin:0 0 26px;}
+.year-heading{
+  font-size:1.45rem;
+  color:#a45aa8;
+  margin:0 0 12px;
+  padding-bottom:6px;
+  border-bottom:1px solid rgba(176,96,194,.28);
+}
+.year-posts{display:flex;flex-direction:column;gap:14px;}
+body.dark .year-heading{color:#d6b4f0;}
+
 /* BLOG LIST */
 .blog-list{
   display:flex;
@@ -163,7 +176,7 @@ body{
 }
 
 .blog-item{
-  background: linear-gradient(135deg,#fff0fa,#f5f0ff);
+  background: linear-gradient(135deg,#f7e4f1,#eae3fa);
   border-radius:14px;
   padding:16px 18px;
   transition:0.35s;
@@ -256,12 +269,12 @@ body.dark .nav-links a:hover{
 }
 
 body.dark .blog-card{
-  background: rgba(22,24,45,0.95);
-  box-shadow:0 18px 45px rgba(0,0,0,0.45);
+  background:transparent;
+  box-shadow:none;
 }
 
 body.dark .blog-item{
-  background: linear-gradient(135deg,#1c1f3a,#262a52);
+  background: linear-gradient(135deg,#252944,#30345c);
 }
 
 body.dark .blog-item a{
@@ -284,7 +297,7 @@ body.dark .footer{
 /* RESPONSIVE */
 @media(max-width:600px){
   .header h1{font-size:2.1rem;}
-  .blog-card{padding:28px 20px;}
+  .blog-card{padding:8px 0 35px;}
   .blog-item a{font-size:1rem;}
   .nav-links{flex-direction:column; gap:10px; width:100%;}
   .nav-links a{display:block;}
@@ -352,30 +365,30 @@ body.dark .footer{
     <div class="time-date" id="time-date"></div>
 
     <div class="blog-list">
-       
-      <div class="blog-list">
-      <div class="blog-item">
-    <a href="https://open.spotify.com/episode/2eWsGfx01lGjUkLHn2yQau?si=c66d947f6e504a60">☁️ A Random Talk with A 4 year Old</a>
-    <p class="pod-desc">
-      Just a light and random moment.
-    </p>
-  </div>
-
-   <div class="blog-item">
-    <a href="https://open.spotify.com/episode/0Utj28TXr6VMP2CtAFGYPt?si=DvHQdt7TQBmtZ3OKRi0MMA">🌙 What My Past Means to Me</a>
-    <p class="pod-desc">
-      I talk about a book I read, The Courage to Be Disliked.
-    </p>
-  </div>
-
-  <div class="blog-item">
-    <a href="https://open.spotify.com/episode/3SsbaDPakFKttB5wAqNLcg?si=4a21be989f7d4815">🎧 I'm Still Learning</a>
-    <p class="pod-desc">
-      I’m introducing Dear April, a small space where I try to understand my thoughts, my feelings and everything happening around me.
-    </p>
-  </div>
-
-</div>
+      <section class="year-section">
+        <h2 class="year-heading">2027</h2>
+        <div class="year-posts">
+          <!-- Add new 2027 podcast episodes here, newest first. -->
+        </div>
+      </section>
+      <section class="year-section">
+        <h2 class="year-heading">2026</h2>
+        <div class="year-posts">
+          <div class="blog-item">
+            <a href="https://open.spotify.com/episode/2eWsGfx01lGjUkLHn2yQau?si=c66d947f6e504a60">☁️ A Random Talk with A 4 year Old</a>
+            <p class="pod-desc">Just a light and random moment.</p>
+          </div>
+          <div class="blog-item">
+            <a href="https://open.spotify.com/episode/0Utj28TXr6VMP2CtAFGYPt?si=DvHQdt7TQBmtZ3OKRi0MMA">🌙 What My Past Means to Me</a>
+            <p class="pod-desc">I talk about a book I read, The Courage to Be Disliked.</p>
+          </div>
+          <div class="blog-item">
+            <a href="https://open.spotify.com/episode/3SsbaDPakFKttB5wAqNLcg?si=4a21be989f7d4815">🎧 I'm Still Learning</a>
+            <p class="pod-desc">I’m introducing Dear April, a small space where I try to understand my thoughts, my feelings and everything happening around me.</p>
+          </div>
+        </div>
+      </section>
+    </div>
   <footer class="footer">
     © 2026 • Dear April Blog
   </footer>
